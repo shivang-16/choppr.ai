@@ -225,7 +225,7 @@ async function buildBypassDataset(): Promise<BypassCache> {
     : [];
   const userMap = new Map(users.map((u) => [u._id as string, u]));
 
-  // Optional: actual job_cost rows for these jobs (ground truth when present)
+  // Optional: net credits charged per job from the ledger (job_cost minus refunds)
   const jobIds = raw
     .map((p) => p.jobId as string | undefined)
     .filter((id): id is string => Boolean(id));
@@ -235,14 +235,14 @@ async function buildBypassDataset(): Promise<BypassCache> {
       [
         {
           $match: {
-            type: "job_cost",
+            type: { $in: ["job_cost", "refund_job_failed"] },
             jobId: { $in: jobIds },
           },
         },
         {
           $group: {
             _id: "$jobId",
-            spent: { $sum: { $abs: "$amount" } },
+            spent: { $sum: { $multiply: ["$amount", -1] } },
           },
         },
       ],
@@ -257,7 +257,7 @@ async function buildBypassDataset(): Promise<BypassCache> {
     const secs = Number(p.videoDuration) || 0;
     const mins = secsToMins(secs);
     const estimated =
-      (p.jobId && ledgerByJob.get(p.jobId as string)) ||
+      (p.jobId ? ledgerByJob.get(p.jobId as string) : undefined) ??
       estimateCredits(secs);
     const u = userMap.get(p.userId as string);
     return {

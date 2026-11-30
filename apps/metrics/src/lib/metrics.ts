@@ -445,7 +445,7 @@ async function getDailySeries(range: ParsedDateRange): Promise<DailyBucket[]> {
       [
         {
           $match: {
-            type: { $in: ["job_cost", "export_cost", "grant_topup"] },
+            type: { $in: ["job_cost", "export_cost", "refund_job_failed", "grant_topup"] },
             ...dateMatch,
           },
         },
@@ -454,9 +454,11 @@ async function getDailySeries(range: ParsedDateRange): Promise<DailyBucket[]> {
             _id: dayGroup,
             spent: {
               $sum: {
+                // job_cost / export_cost are negative, refunds are positive:
+                // negating the signed amount nets refunds out of "spent".
                 $cond: [
-                  { $in: ["$type", ["job_cost", "export_cost"]] },
-                  { $abs: "$amount" },
+                  { $in: ["$type", ["job_cost", "export_cost", "refund_job_failed"]] },
+                  { $multiply: ["$amount", -1] },
                   0,
                 ],
               },
@@ -620,7 +622,7 @@ export async function getOverview(range?: ParsedDateRange) {
       [
         {
           $match: {
-            type: { $in: ["job_cost", "export_cost"] },
+            type: { $in: ["job_cost", "export_cost", "refund_job_failed"] },
             ...dateMatch,
           },
         },
