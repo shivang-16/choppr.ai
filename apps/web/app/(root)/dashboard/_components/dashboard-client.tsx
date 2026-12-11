@@ -12,6 +12,7 @@ import { URL_PLACEHOLDERS, validateVideoUrl } from "@/lib/url-placeholders";
 import posthog from "posthog-js";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- used again when the sample-project button is uncommented
 const SAMPLE_PROJECT_URL = "https://youtu.be/M2nz0pkmUf8?si=_zMXPnTLAfnG29ks";
 const RECENT_PROMPTS_MAX = 4;
 
