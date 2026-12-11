@@ -1045,7 +1045,7 @@ function DashboardInner() {
         )}
         */}
         {!video && !loading && (
-          <p className="mt-4 w-full text-center text-[12px] leading-relaxed text-white/45">
+          <p className="mt-4 w-full text-center text-[14px] leading-relaxed text-red-400">
             We are currently facing some issues with our models. Our service is paused for a few days and will be back by Monday. Thanks.
           </p>
         )}
