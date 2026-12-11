@@ -6,6 +6,7 @@ import { useAuth } from "@clerk/nextjs";
 import { Link2, Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PlaceholdersAndVanishInput } from "@/components/ui/placeholders-and-vanish-input";
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- used again when the hero URL handoff is uncommented
 import { URL_PLACEHOLDERS, validateVideoUrl } from "@/lib/url-placeholders";
 import HeroDemoCarousel from "./hero-demo-carousel";
 
@@ -31,6 +32,10 @@ export default function HeroSection() {
 
   const goToDashboard = (e?: React.FormEvent) => {
     e?.preventDefault();
+    // Temporary: only open the dashboard. Forwarding ?url= started a clip and skipped the pause. Restore the block below on Monday.
+    router.push("/dashboard");
+
+    /* Restore on Monday:
     const trimmed = url.trim();
 
     // If a URL was entered, validate it before proceeding
@@ -55,6 +60,7 @@ export default function HeroSection() {
         : "/sign-up";
       router.push(signUpUrl);
     }
+    */
   };
 
   const handleInputSubmit = (e: React.FormEvent<HTMLFormElement>) => {
