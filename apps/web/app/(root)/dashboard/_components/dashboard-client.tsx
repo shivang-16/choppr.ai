@@ -921,7 +921,8 @@ function DashboardInner() {
           ) : (
             <div className="absolute inset-0 bg-white/18" />
           )}
-        <div className="relative flex min-h-[48px] h-12 items-center rounded-[14px] bg-[#1e1e1e] px-4 gap-3 z-10">
+        {/* Temporary: new clipping is paused until Monday. Remove inert, aria-disabled, pointer-events-none, and opacity-40 to turn this input back on. */}
+        <div inert aria-disabled="true" className="relative flex min-h-[48px] h-12 items-center rounded-[14px] bg-[#1e1e1e] px-4 gap-3 z-10 pointer-events-none opacity-40">
           <Link2 className="h-4 w-4 text-white/45 shrink-0" />
           {video ? (
             <span className="flex-1 min-w-0 text-[13px] text-white/70 truncate">{video.url}</span>
@@ -1028,6 +1029,7 @@ function DashboardInner() {
           </div>
         )}
 
+        {/* Temporary: sample project paused until Monday. Uncomment to restore.
         {!video && !loading && (
           <button
             type="button"
@@ -1039,6 +1041,12 @@ function DashboardInner() {
           >
             Click here to try a sample project
           </button>
+        )}
+        */}
+        {!video && !loading && (
+          <p className="mt-4 w-full text-center text-[12px] leading-relaxed text-white/45">
+            We are currently facing some issues with our models. Our service is paused for a few days and will be back by Monday. Thanks.
+          </p>
         )}
       </div>
 
